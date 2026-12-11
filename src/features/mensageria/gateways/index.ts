@@ -1,7 +1,7 @@
 // Registro dos adaptadores. Cada workflow de gateway só mexe na própria pasta; este arquivo
 // não muda (spec da mensageria, "Contratos").
 //
-// Exceção da cópia na VPS (PUBLICAR-JANETE-VPS.md, item 7): todo adaptador passa pela trava de
+// Exceção da cópia na VPS: todo adaptador passa pela trava de
 // saída. Sem JANETE_ENVIO_LIBERADO=sim no ambiente do servidor, nenhum envio, "lido" ou
 // "digitando" chega ao gateway, e o webhook do gateway não é apontado nem desligado sem
 // JANETE_WEBHOOK_LIBERADO=sim. O navegador não tem como mudar isso.

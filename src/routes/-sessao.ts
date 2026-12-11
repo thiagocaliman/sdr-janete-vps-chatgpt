@@ -52,6 +52,15 @@ async function idDaSessao(cliente: ClienteSupabase): Promise<string | null> {
   }
 }
 
+/**
+ * true quando o banco recusou o token da sessão (PostgREST: PGRST301 token inválido, PGRST302 sem
+ * token onde é exigido, PGRST303 token vencido ou com dados inválidos).
+ */
+export function loginRecusado(erro: unknown): boolean {
+  const codigo = typeof erro === "object" && erro !== null ? (erro as { code?: unknown }).code : undefined;
+  return codigo === "PGRST301" || codigo === "PGRST302" || codigo === "PGRST303";
+}
+
 /** true quando há sessão do Supabase na aba. */
 export async function temSessao(cliente: ClienteSupabase = supabase): Promise<boolean> {
   return (await idDaSessao(cliente)) !== null;
@@ -62,6 +71,10 @@ export async function temSessao(cliente: ClienteSupabase = supabase): Promise<bo
  * que fica no cache para o Layout ler sem esperar. Um Eu guardado que não serve (nulo, ou de outra
  * conta que entrou nesta aba) é lido de novo antes de decidir. A leitura que falha (rede) lança: a
  * página de erro da raiz mostra "Tentar de novo".
+ *
+ * Um login que o servidor recusa (o token guardado no navegador foi assinado por outra instalação,
+ * caso de quem reinstala a Janete no mesmo endereço) não é falha de rede: a sessão local é
+ * descartada e a conta passa a valer como deslogada, para a pessoa cair na tela de entrar.
  */
 export async function lerConta(queryClient: QueryClient, cliente: ClienteSupabase = supabase): Promise<SituacaoConta> {
   const uid = await idDaSessao(cliente);
@@ -69,9 +82,21 @@ export async function lerConta(queryClient: QueryClient, cliente: ClienteSupabas
   const opcoes = opcoesEu(cliente);
   const guardado = queryClient.getQueryData(opcoes.queryKey);
   const serve = guardado === undefined || (guardado !== null && guardado.user_id === uid);
-  const eu = serve
-    ? await queryClient.ensureQueryData(opcoes)
-    : await queryClient.fetchQuery({ ...opcoes, staleTime: 0 });
+  let eu: MembroEu | null;
+  try {
+    eu = serve
+      ? await queryClient.ensureQueryData(opcoes)
+      : await queryClient.fetchQuery({ ...opcoes, staleTime: 0 });
+  } catch (erro) {
+    if (!loginRecusado(erro)) throw erro;
+    queryClient.removeQueries({ queryKey: opcoes.queryKey });
+    try {
+      await cliente.auth.signOut({ scope: "local" });
+    } catch {
+      // Sem conseguir limpar, a próxima leitura recusa de novo e volta para cá.
+    }
+    return { logado: false };
+  }
   return { logado: true, eu };
 }
 

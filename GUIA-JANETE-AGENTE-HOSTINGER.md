@@ -185,10 +185,10 @@ Antes, avise a pessoa:
 - leva de **15 a 30 minutos** na primeira vez, quase tudo download;
 - **assim que terminar, ela precisa abrir o endereço e criar a conta dela na hora** (passo 7). Enquanto ninguém cria conta, o cadastro fica aberto, e a **1ª conta criada vira a dona do app**. Peça para ela ficar por perto.
 
-Rode em segundo plano, com o subdomínio e o e-mail da pessoa, para a instalação não cair se a sua conexão fechar:
+Rode em segundo plano, com o subdomínio e o e-mail da pessoa, para a instalação não cair se a sua conexão fechar. O comando responde `iniciado` na hora e devolve o terminal:
 
 ```
-ssh vps-janete 'cd /root/pacote-janete && JANETE_DOMINIO=janete.seudominio.com.br JANETE_EMAIL=voce@email.com setsid nohup bash instalar.sh > /root/janete-instalacao.log 2>&1 < /dev/null & echo iniciado'
+ssh vps-janete 'cd /root/pacote-janete || exit 1; JANETE_DOMINIO=janete.seudominio.com.br JANETE_EMAIL=voce@email.com setsid nohup bash instalar.sh > /root/janete-instalacao.log 2>&1 < /dev/null & echo iniciado'
 ```
 
 Acompanhe a cada 2 ou 3 minutos, até aparecer o fim. Copie o comando como está: os colchetes em `[b]ash` fazem a conferência não contar a si mesma.

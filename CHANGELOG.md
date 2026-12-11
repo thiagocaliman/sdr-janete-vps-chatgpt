@@ -1,5 +1,10 @@
 # Histórico de mudanças
 
+## 1.0.1 (11/12/2026)
+
+- **Reinstalação no mesmo endereço:** quem abria o app com um login antigo guardado no navegador via "Esta página não carregou". Agora o app sai dessa conta sozinho e mostra a tela de entrar.
+- **Guia do agente:** o comando que inicia a instalação devolve o terminal na hora, em vez de ficar preso até o fim.
+
 ## 1.0.0 (08/12/2026)
 
 Primeira versão pública da AI PRO Janete com plano ChatGPT.

@@ -1,4 +1,4 @@
-// Trava de saída da cópia na VPS (PUBLICAR-JANETE-VPS.md, item 7): sem JANETE_ENVIO_LIBERADO=sim,
+// Trava de saída da cópia na VPS: sem JANETE_ENVIO_LIBERADO=sim,
 // nenhum gateway real recebe envio, "lido" ou "digitando"; sem JANETE_WEBHOOK_LIBERADO=sim, o
 // webhook do gateway não é apontado nem desligado. Nenhuma chamada de rede sai nestes testes.
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";

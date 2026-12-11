@@ -5,7 +5,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { CHAVE_SESSION_STORAGE, ESTADO_INICIAL, limparEstadoOnboarding } from "@/features/onboarding/estado";
 import { CHAVES } from "@/features/plataforma/dados";
 import { routeTree } from "@/routeTree.gen";
-import { destinoInicial } from "@/routes/-sessao";
+import { destinoInicial, loginRecusado } from "@/routes/-sessao";
 
 // F2 (spec de ligar as telas ao banco, 2.2): a guarda de /, /onboarding, /app e /sem-acesso. A sessão
 // vem de supabase.auth.getSession(); o Eu, de `membros` (carregarEu); o onboarding da empresa, de
@@ -16,9 +16,16 @@ const banco = vi.hoisted(() => ({
   erroSessao: null as unknown,
   falhaSessao: null as Error | null,
   membro: null as Linha,
+  erroMembro: null as unknown,
   configuracao: null as Linha,
   consultas: [] as string[],
 }));
+const signOut = vi.hoisted(() =>
+  vi.fn(async () => {
+    banco.sessao = null;
+    return { error: null };
+  }),
+);
 const getSession = vi.hoisted(() =>
   vi.fn(async () => {
     if (banco.falhaSessao) throw banco.falhaSessao;
@@ -33,11 +40,15 @@ vi.mock("@/integrations/supabase/client", () => {
       eq: () => q,
       maybeSingle: () => q,
       then: (res: (r: unknown) => unknown, rej?: (e: unknown) => unknown) =>
-        Promise.resolve({ data: tabela === "membros" ? banco.membro : banco.configuracao, error: null }).then(res, rej),
+        Promise.resolve(
+          tabela === "membros" && banco.erroMembro
+            ? { data: null, error: banco.erroMembro }
+            : { data: tabela === "membros" ? banco.membro : banco.configuracao, error: null },
+        ).then(res, rej),
     };
     return q;
   };
-  return { supabase: { auth: { getSession }, from } };
+  return { supabase: { auth: { getSession, signOut }, from } };
 });
 
 const UID = "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa";
@@ -76,6 +87,8 @@ async function abrir(url: string, queryClient = new QueryClient({ defaultOptions
 
 beforeEach(() => {
   getSession.mockClear();
+  signOut.mockClear();
+  banco.erroMembro = null;
   banco.sessao = null;
   banco.erroSessao = null;
   banco.falhaSessao = null;
@@ -192,6 +205,22 @@ describe("Redirecionamento de /", () => {
   it("se o Supabase devolver erro, conta como sem sessão", async () => {
     banco.erroSessao = new Error("falhou");
     expect(await abrir("/")).toBe("/entrar");
+  });
+
+  it("login recusado pelo banco (token de outra instalação): sai da conta e leva a /entrar", async () => {
+    comSessao();
+    banco.erroMembro = { code: "PGRST301", message: "No suitable key or wrong key type" };
+    expect(await abrir("/")).toBe("/entrar");
+    expect(signOut).toHaveBeenCalledWith({ scope: "local" });
+  });
+
+  it("outro erro do banco ao ler o Eu não derruba a sessão", async () => {
+    comSessao();
+    banco.erroMembro = { code: "PGRST116", message: "outro erro" };
+    await abrir("/").catch(() => undefined);
+    expect(signOut).not.toHaveBeenCalled();
+    expect(loginRecusado(banco.erroMembro)).toBe(false);
+    expect(loginRecusado(new TypeError("Failed to fetch"))).toBe(false);
   });
 
   it("um Eu guardado de outra conta não vale: lê de novo antes de decidir", async () => {

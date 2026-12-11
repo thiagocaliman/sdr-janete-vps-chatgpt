@@ -111,6 +111,11 @@ export function traduzirErro(e: unknown): { erro: Erro; detalhe?: string } {
         return { erro: "nao_encontrado" };
       case "PGRST116":
         return { erro: "nao_encontrado" };
+      // O banco recusou o login (token de outra instalação, ausente ou vencido): tentar de novo não resolve.
+      case "PGRST301":
+      case "PGRST302":
+      case "PGRST303":
+        return { erro: "sem_acesso" };
       default:
         break;
     }

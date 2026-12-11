@@ -39,7 +39,7 @@ export const Route = createFileRoute("/api/public/cron/mensageria")({
         // antes da autenticação e do import do ciclo, que numa partida a frio leva tempo
         const inicioEm = Date.now();
         // Cópia na VPS: o motor (que gera respostas e envia) fica parado até
-        // JANETE_MOTOR_LIGADO=sim no ambiente do servidor (PUBLICAR-JANETE-VPS.md, item 7).
+        // JANETE_MOTOR_LIGADO=sim no ambiente do servidor.
         if (process.env["JANETE_MOTOR_LIGADO"] !== "sim") {
           return Response.json({ motor: "pausado" }, { status: 503 });
         }
