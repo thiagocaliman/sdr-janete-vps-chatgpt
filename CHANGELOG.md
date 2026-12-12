@@ -1,5 +1,10 @@
 # Histórico de mudanças
 
+## 1.0.2 (12/12/2026)
+
+- **Ubuntu mais recente:** a Janete passa a instalar no Ubuntu 24.04 ou mais novo (26.04, 26.10...), não só no 24.04. Testada de ponta a ponta no 26.04 (Janete, Evolution, WhatsApp e plano ChatGPT). Sistemas mais antigos, como o 22.04, continuam recusados com a explicação de como trocar.
+- **Docker:** se a versão do Ubuntu não tiver o pacote do Docker, o instalador usa o repositório oficial do Docker.
+
 ## 1.0.1 (11/12/2026)
 
 - **Reinstalação no mesmo endereço:** quem abria o app com um login antigo guardado no navegador via "Esta página não carregou". Agora o app sai dessa conta sozinho e mostra a tela de entrar.

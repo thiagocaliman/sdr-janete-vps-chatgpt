@@ -25,7 +25,7 @@ Nesta versão, a Janete pode pensar com o **seu plano ChatGPT**: a dona do app e
 
 Para fazer sozinho, você precisa de:
 
-1. Uma VPS **Ubuntu 24.04** (na Hostinger, a KVM 2 ou maior).
+1. Uma VPS **Ubuntu 24.04 ou mais recente** (na Hostinger, a KVM 2 ou maior).
 2. Um **domínio ou subdomínio** apontando para o IP da VPS (registro A), por exemplo `janete.seudominio.com.br`.
 
 Abra o **Web Console** da VPS no painel da Hostinger e cole:

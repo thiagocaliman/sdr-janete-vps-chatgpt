@@ -63,11 +63,11 @@ Mostre nome, plano, sistema, IP e estado de cada VPS e espere a escolha. Na esco
 
 | Item | Precisa ser |
 |---|---|
-| Sistema | Ubuntu 24.04 |
+| Sistema | Ubuntu 24.04 ou mais recente (26.04, 26.10...) |
 | Plano | KVM 2 ou maior (2 CPUs e 8 GB) |
 | Estado | ligada (running) |
 
-Se não for Ubuntu 24.04, pare e explique. Reinstalar o sistema não faz parte deste pedido.
+Se não for Ubuntu, ou for um Ubuntu mais antigo que o 24.04 (22.04, por exemplo), pare e explique: no hPanel, a pessoa troca o sistema da VPS para o Ubuntu mais recente e manda o guia de novo. Reinstalar o sistema não faz parte deste pedido. Ubuntu 26.04 ou mais novo pode seguir normalmente: o instalador aceita.
 
 Com a VPS escolhida, pergunte as duas coisas que a instalação precisa, uma de cada vez e em linguagem simples:
 
@@ -259,7 +259,7 @@ Feche com um resumo do que foi comprovado, separando cada estado (um não prova 
 | Estado | Como foi comprovado |
 |---|---|
 | Connector com acesso à conta | lista de VPS real |
-| VPS certa | escolhida pela pessoa, Ubuntu 24.04, KVM 2+ |
+| VPS certa | escolhida pela pessoa, Ubuntu 24.04 ou mais recente, KVM 2+ |
 | Ponte SSH | `hostname` da VPS escolhida pela ponte (ou plano B, dizendo o motivo) |
 | Subdomínio apontando | `getent` devolveu o IP da VPS |
 | Pacote íntegro | `sha256sum -c` com `OK` nos dois arquivos |

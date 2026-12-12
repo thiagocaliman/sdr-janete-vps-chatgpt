@@ -12,7 +12,7 @@ Repositório: https://github.com/thiagocaliman/sdr-janete-vps-chatgpt. A instala
 
 ## Antes de instalar, confira
 
-1. A VPS é **Ubuntu 24.04** e você está como **root** (no Web Console da Hostinger já é root).
+1. A VPS é **Ubuntu 24.04 ou mais recente** (26.04, 26.10...) e você está como **root** (no Web Console da Hostinger já é root).
 2. As portas **80 e 443** estão livres ou já são do **nginx**. Se forem de outro programa (Caddy, Traefik, o n8n de outros guias), pare e avise: a Janete precisa de uma VPS separada ou das portas liberadas. O instalador também confere isso e para sozinho.
 3. O **domínio ou subdomínio** da pessoa tem um registro A apontando para o IP da VPS. Sem isso o certificado HTTPS falha.
 4. A VPS é KVM 2 ou maior.

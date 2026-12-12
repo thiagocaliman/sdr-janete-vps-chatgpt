@@ -8,7 +8,7 @@ Código do projeto (aberto): https://github.com/thiagocaliman/sdr-janete-vps-cha
 
 ## O que você precisa
 
-- Uma VPS **Ubuntu 24.04** na Hostinger (KVM 2 ou maior). O ideal é uma VPS só para a Janete. Ela pode dividir a VPS com outros projetos que usem o nginx, mas não com projetos que usem o Caddy ou o Traefik nas portas 80 e 443 (como o n8n dos outros guias): o instalador confere isso e para antes de mexer em qualquer coisa.
+- Uma VPS **Ubuntu 24.04 ou mais recente** (26.04, por exemplo) na Hostinger (KVM 2 ou maior). O ideal é uma VPS só para a Janete. Ela pode dividir a VPS com outros projetos que usem o nginx, mas não com projetos que usem o Caddy ou o Traefik nas portas 80 e 443 (como o n8n dos outros guias): o instalador confere isso e para antes de mexer em qualquer coisa.
 - Um **domínio ou subdomínio** para a Janete, por exemplo `janete.seudominio.com.br`.
 - Uma assinatura do ChatGPT **ou** uma chave de inteligência artificial (OpenAI, Anthropic, OpenRouter ou Groq), e um WhatsApp para conectar. A voz em áudio (ElevenLabs) é opcional.
 
@@ -68,7 +68,7 @@ O caminho recomendado é o arquivo [GUIA-JANETE-AGENTE-HOSTINGER.md](GUIA-JANETE
 
 Se preferir usar este guia mesmo, anexe e mande:
 
-> Use o Hostinger Connector para listar minhas VPS e aguarde eu escolher. Na VPS escolhida, confira se é Ubuntu 24.04, se as portas 80 e 443 estão livres ou já atendidas pelo nginx, e se o domínio que vou informar aponta para o IP dela. Depois me acompanhe no Web Console para rodar o instalador deste guia, um passo por vez. Não reinstale a VPS, não apague nada que já existe nela e não compre nenhum serviço. A criação da conta, as senhas, as chaves e o QR code do WhatsApp eu faço direto nas telas.
+> Use o Hostinger Connector para listar minhas VPS e aguarde eu escolher. Na VPS escolhida, confira se é Ubuntu 24.04 ou mais recente, se as portas 80 e 443 estão livres ou já atendidas pelo nginx, e se o domínio que vou informar aponta para o IP dela. Depois me acompanhe no Web Console para rodar o instalador deste guia, um passo por vez. Não reinstale a VPS, não apague nada que já existe nela e não compre nenhum serviço. A criação da conta, as senhas, as chaves e o QR code do WhatsApp eu faço direto nas telas.
 
 ## Depois de instalado
 

@@ -53,7 +53,7 @@ Use uma operação de **leitura** do Connector para listar as VPS da conta. Uma 
 
 ## Passo 2. Escolher a VPS e o endereço
 
-Mostre nome, plano, sistema, IP e estado de cada VPS e espere a escolha. Na escolhida, confira: **Ubuntu 24.04**, ligada (running), **KVM 1 ou maior** (KVM 2 ou maior se já tiver a Janete ou outro app). Se não for Ubuntu 24.04, pare e explique.
+Mostre nome, plano, sistema, IP e estado de cada VPS e espere a escolha. Na escolhida, confira: **Ubuntu 24.04 ou mais recente** (26.04, 26.10...), ligada (running), **KVM 1 ou maior** (KVM 2 ou maior se já tiver a Janete ou outro app). Se não for Ubuntu, ou for um Ubuntu mais antigo que o 24.04, pare e explique.
 
 Depois pergunte, em linguagem simples:
 
@@ -422,7 +422,7 @@ Não mande mensagens para terceiros sem autorização.
 | Estado | Como foi comprovado |
 |---|---|
 | Connector com acesso à conta | lista de VPS real |
-| VPS certa | escolhida pela pessoa, Ubuntu 24.04 |
+| VPS certa | escolhida pela pessoa, Ubuntu 24.04 ou mais recente |
 | Ponte SSH | `hostname` da VPS pela ponte (nova ou reaproveitada), ou plano B com o motivo |
 | Endereço apontando | última linha do 3.4 com o IP da VPS |
 | Evolution no ar | `https: 200`, `sem chave: 401`, `http: 301` |

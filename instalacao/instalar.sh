@@ -39,7 +39,16 @@ if [ "${1:-}" = "--verificar" ]; then exit 0; fi
 
 [ "$(id -u)" -eq 0 ] || falha "rode como root (no Web Console da Hostinger você já é root)."
 . /etc/os-release 2>/dev/null || true
-[ "${ID:-}" = "ubuntu" ] && [ "${VERSION_ID:-}" = "24.04" ] || falha "este instalador é para Ubuntu (a VPS da Hostinger com Ubuntu 24.04)."
+# Ubuntu 24.04 ou mais recente (26.04, 26.10...). Tudo que a Janete compila e roda fica em
+# contêineres com versões fixas; do sistema ela só usa Docker, nginx, certbot e cron.
+UBUNTU_TESTADOS="24.04 26.04"
+[ "${ID:-}" = "ubuntu" ] && [[ "${VERSION_ID:-}" =~ ^[0-9]+\.[0-9]+$ ]] &&
+  dpkg --compare-versions "$VERSION_ID" ge 24.04 ||
+  falha "este instalador é para Ubuntu 24.04 ou mais recente (esta VPS tem ${PRETTY_NAME:-outro sistema}). Na Hostinger, troque o sistema da VPS para o Ubuntu mais recente e rode de novo."
+case " $UBUNTU_TESTADOS " in
+  *" $VERSION_ID "*) ok "Ubuntu $VERSION_ID" ;;
+  *) ok "Ubuntu $VERSION_ID (versão mais nova que a dos testes da AI PRO, ${UBUNTU_TESTADOS// /, }; a instalação segue normalmente)" ;;
+esac
 
 # As portas 80 e 443 precisam estar livres ou com o nginx (outro proxy, como Caddy ou Traefik, conflita).
 OCUPADAS="$( (ss -ltnpH 2>/dev/null || true) | awk '$4 ~ /:(80|443)$/' | grep -v '"nginx"' || true)"
@@ -77,10 +86,22 @@ passo "Instalando os programas (Docker, nginx, certbot)"
 export DEBIAN_FRONTEND=noninteractive
 apt-get update -qq
 apt-get install -y -qq ca-certificates curl git openssl python3 cron nginx certbot python3-certbot-nginx >/dev/null
+# Docker do próprio Ubuntu; se a versão do sistema não tiver o pacote, usa o repositório oficial do Docker.
+docker_oficial() {
+  install -m 0755 -d /etc/apt/keyrings
+  curl -fsSL https://download.docker.com/linux/ubuntu/gpg -o /etc/apt/keyrings/docker.asc
+  chmod a+r /etc/apt/keyrings/docker.asc
+  printf 'deb [arch=%s signed-by=/etc/apt/keyrings/docker.asc] https://download.docker.com/linux/ubuntu %s stable\n' \
+    "$(dpkg --print-architecture)" "${UBUNTU_CODENAME:-$VERSION_CODENAME}" > /etc/apt/sources.list.d/docker.list
+  apt-get update -qq
+  apt-get install -y -qq docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin >/dev/null
+}
 if ! command -v docker >/dev/null 2>&1; then
-  apt-get install -y -qq docker.io docker-compose-v2 >/dev/null
+  apt-get install -y -qq docker.io docker-compose-v2 >/dev/null 2>&1 || docker_oficial ||
+    falha "o Docker não pôde ser instalado nesta versão do Ubuntu."
 fi
-docker compose version >/dev/null 2>&1 || apt-get install -y -qq docker-compose-v2 >/dev/null
+docker compose version >/dev/null 2>&1 || apt-get install -y -qq docker-compose-v2 >/dev/null 2>&1 ||
+  apt-get install -y -qq docker-compose-plugin >/dev/null 2>&1 || falha "o docker compose não pôde ser instalado."
 systemctl enable --now docker >/dev/null 2>&1 || service docker start >/dev/null 2>&1 || true
 if ! docker info >/dev/null 2>&1; then
   # servidor sem systemd: liga o Docker direto
